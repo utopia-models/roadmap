@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- copied_from: PostHog https://posthog.com/roadmap (structure, section order, card + drawer format, type scale, colors) -->
+<title>Roadmap - Utopia Models</title>
+<meta name="description" content="What we're building for developers who run AI coding agents: Eagle Eye, Vizier, the ALL HOURS stream and the hardware track. Vote with a 👍 on GitHub.">
+<meta property="og:title" content="Roadmap - Utopia Models">
+<meta property="og:description" content="What we're building for developers who run AI coding agents. Vote with a 👍 on GitHub.">
+<link rel="icon" href="assets/eagle-eye.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --body:238 239 233; --bg:253 253 248; --accent:229 231 224; --border:191 193 183; --input-border:210 211 204;
+  --text:17 17 17; --text-2:101 103 94; --text-3:158 160 150; --heading:17 24 39;
+  --purple:182 42 217; --blue:47 128 250; --green:106 168 79; --red:245 78 0; --orange:235 157 42; --button:177 120 22;
+  --window:229 231 224;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --body:29 31 39; --bg:30 31 35; --accent:45 46 55; --border:62 66 79; --input-border:50 52 63;
+    --text:250 250 250; --text-2:174 179 194; --text-3:98 102 116; --heading:250 250 250; --window:37 38 43;
+  }
+}
+:root[data-theme="dark"]{
+  --body:29 31 39; --bg:30 31 35; --accent:45 46 55; --border:62 66 79; --input-border:50 52 63;
+  --text:250 250 250; --text-2:174 179 194; --text-3:98 102 116; --heading:250 250 250; --window:37 38 43;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:rgb(var(--body));color:rgb(var(--text));font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.icon{width:20px;height:20px;flex-shrink:0}
+.i12{width:12px;height:12px}.i14{width:14px;height:14px}.i16{width:16px;height:16px}.i20{width:20px;height:20px}
+
+/* top bar (PostHog's floating nav) */
+.nav{position:sticky;top:8px;z-index:30;margin:8px;display:flex;align-items:center;gap:20px;height:40px;padding:0 8px 0 12px;border-radius:6px;background:rgb(var(--accent)/.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;text-decoration:none;letter-spacing:-.3px}
+.brand img{width:22px;height:22px;border-radius:5px}
+.nav-links{display:flex;gap:16px;font-size:14px;font-weight:500}
+.nav-links a{text-decoration:none;color:rgb(var(--text))}
+.nav-links a:hover{text-decoration:underline}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+
+/* PostHog's 3D button: orange shell, inner face lifted 2px */
+.btn-3d{display:inline-flex;border:1.5px solid rgb(var(--button));border-radius:6px;background:rgb(var(--orange));text-decoration:none;color:#111;position:relative}
+.btn-3d>span{display:flex;align-items:center;justify-content:center;gap:4px;background:rgb(var(--orange));border:1.5px solid rgb(var(--button));border-radius:6px;margin:0 -1.5px;padding:5px 12px;font-weight:700;font-size:14px;line-height:20px;transform:translateY(-2px);transition:transform .1s;white-space:nowrap}
+.btn-3d:hover>span{transform:translateY(-3px)}
+.btn-3d:active>span{transform:translateY(-1.5px)}
+.btn-sm>span{background:#fff;padding:4px 10px;font-size:13px;color:#111}
+.btn-full{display:flex;width:100%}
+.btn-full>span{width:100%;padding:8px 12px}
+.vote-n{font-weight:800}
+
+/* the window */
+.window{position:relative;max-width:1140px;margin:20px auto 40px;background:rgb(var(--window));border:1px solid rgb(var(--border));border-radius:12px;padding:44px 16px 16px;container-type:inline-size}
+.hero{padding:0 8px 28px}
+h1{margin:0;font-size:30px;line-height:36px;font-weight:800;letter-spacing:-.75px;color:rgb(var(--heading))}
+.lede{margin:8px 0 0;max-width:64rem;font-size:16px;line-height:1.625;color:rgb(var(--text-2))}
+.lede+.lede{margin-top:12px;font-size:14px}
+.hl{border-radius:4px;padding:2px 4px;font-weight:600}
+.c-purple{color:rgb(var(--purple));background:rgb(var(--purple)/.1);border-color:rgb(var(--purple)/.3)!important}
+.c-blue{color:rgb(var(--blue));background:rgb(var(--blue)/.1);border-color:rgb(var(--blue)/.3)!important}
+.c-green{color:rgb(var(--green));background:rgb(var(--green)/.1);border-color:rgb(var(--green)/.3)!important}
+.lede a{color:rgb(var(--text));font-weight:600}
+
+/* toolbar */
+.toolbar{display:flex;flex-direction:column;gap:8px;border:1px solid rgb(var(--border));border-radius:8px;background:rgb(var(--bg));padding:10px 12px;margin-bottom:12px}
+.search{height:40px;width:100%;border:1px solid rgb(var(--border));border-radius:8px;background:rgb(var(--bg));color:rgb(var(--text));font:inherit;font-size:15px;padding:0 10px;-webkit-appearance:none;appearance:none}
+.search::placeholder{color:rgb(var(--text-2))}
+.sel-wrap{position:relative}
+.sel{height:40px;width:100%;border:1px solid rgb(var(--border));border-radius:8px;background:rgb(var(--bg));color:rgb(var(--text));font:inherit;font-size:14px;padding:0 36px 0 12px;-webkit-appearance:none;appearance:none}
+.sel-chev{position:absolute;right:10px;top:10px;color:rgb(var(--text-3));pointer-events:none}
+.total{font-size:14px;color:rgb(var(--text-2));text-align:right}
+@container (min-width:48rem){
+  .toolbar{flex-direction:row;align-items:center}
+  .search{max-width:28rem}
+  .sel-wrap{width:auto;min-width:112px}
+  .total{margin-left:auto}
+}
+
+/* board: snap carousel on narrow, 3-col grid wide (PostHog's exact behavior) */
+.board{overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.board::-webkit-scrollbar{display:none}
+.cols{display:flex;gap:12px;align-items:flex-start;min-width:max-content;padding-right:8px}
+.col{width:min(340px,calc(100cqw - 2rem));flex-shrink:0;scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgb(var(--border));border-radius:20px;background:rgb(var(--accent))}
+@container (min-width:64rem){
+  .board{overflow:visible;margin:0;padding:0}
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:100%;padding:0}
+  .col{width:auto}
+}
+.col-head{border-bottom:1px solid rgb(var(--border));background:rgb(var(--bg));padding:12px}
+.col-row{display:flex;align-items:center;gap:8px}
+.col-icon{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:6px}
+.col h2{margin:0;font-size:18px;line-height:28px;font-weight:700;letter-spacing:-.45px}
+.col-count{border:1px solid;border-radius:999px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600}
+.col-head p{margin:4px 0 0;font-size:12px;line-height:16px;color:rgb(var(--text-2))}
+.col ul{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:8px}
+.col li{margin:0}
+.card{display:flex;width:100%;align-items:center;gap:12px;border:1px solid rgb(var(--border));border-radius:6px;padding:12px;background:rgb(var(--bg));color:rgb(var(--text));text-align:left;font:inherit;cursor:pointer;text-decoration:none}
+.card:hover{background:rgb(var(--accent))}
+.card:focus-visible{outline:none;box-shadow:0 0 0 2px rgb(var(--red))}
+.card[aria-expanded="true"]{background:rgb(var(--accent))}
+.card-text{min-width:0;flex:1}
+.card-title{display:block;font-size:14px;line-height:1.375;font-weight:700}
+.card-meta{margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.card-team{font-size:12px;font-weight:600;color:rgb(var(--text-2))}
+.tag{display:inline-flex;align-items:center;gap:2px;border:1px solid;border-radius:999px;padding:0 6px;font-size:12px;line-height:16px;font-weight:600}
+.tag-new{color:rgb(var(--red));border-color:rgb(var(--red)/.4);background:rgb(var(--red)/.08)}
+.tag-votes{color:rgb(var(--text-2));border-color:rgb(var(--border));background:rgb(var(--accent))}
+.tag[hidden]{display:none}
+.card-icon{width:36px;height:36px;flex-shrink:0;border-radius:8px;object-fit:contain}
+.glyph{display:inline-flex;align-items:center;justify-content:center;color:rgb(var(--text-2))}
+.card-icon.glyph .icon{width:26px;height:26px}
+.card-dashed{border-style:dashed;background:transparent;justify-content:space-between}
+.card-dashed:hover{background:rgb(var(--bg)/.5);border-color:rgb(var(--text-3))}
+.card-sub{margin-top:2px;display:block;font-size:12px;color:rgb(var(--text-2))}
+.dashed-arrow{color:rgb(var(--red))}
+.empty{display:none;padding:24px 8px;font-size:14px;color:rgb(var(--text-2))}
+
+/* drawer (PostHog's right-side aside) */
+.scrim{position:fixed;inset:0;z-index:40;background:transparent;display:none}
+.drawer{position:fixed;z-index:50;top:64px;right:16px;bottom:16px;width:min(430px,calc(100vw - 2rem));display:none;flex-direction:column;overflow:hidden;border:1px solid rgb(var(--border));border-radius:8px;background:rgb(var(--bg));color:rgb(var(--text));box-shadow:0 25px 50px -12px rgb(0 0 0/.25)}
+.drawer.open,.scrim.open{display:flex}
+.dr-close{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;padding:4px;border:1px solid transparent;border-radius:999px;background:transparent;color:rgb(var(--text));cursor:pointer}
+.dr-close:hover{border-color:rgb(var(--border))}
+.dr-head{flex-shrink:0;border-bottom:1px solid rgb(var(--border));padding:16px 56px 16px 16px}
+.dr-pills{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:2px;border:1px solid;border-radius:999px;padding:2px 8px;font-size:12px;line-height:1;font-weight:600}
+.pill-new{color:rgb(var(--red));border-color:rgb(var(--red)/.4);background:rgb(var(--red)/.08)}
+.dr-title{margin:0;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.4px}
+.copy{display:inline-flex;vertical-align:middle;padding:2px 4px;border:1px solid transparent;border-radius:4px;background:transparent;color:rgb(var(--text-2));cursor:pointer}
+.copy:hover{border-color:rgb(var(--border))}
+.dr-body{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:24px}
+.dr-body h3{margin:0 0 8px;font-size:14px;font-weight:700}
+.dr-body p{margin:0 0 8px;font-size:16px;color:rgb(var(--text-2));white-space:pre-line}
+.dr-body p:last-child{margin-bottom:0}
+.muted{color:rgb(var(--text-2))}
+.team-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px 2px 2px;border:1px solid rgb(var(--border));border-radius:999px;font-size:14px;font-weight:600;text-decoration:none}
+.team-pill:hover{background:rgb(var(--accent))}
+.pill-icon{width:22px;height:22px;border-radius:999px;object-fit:cover}
+.pill-icon.glyph .icon{width:16px;height:16px}
+.dr-foot{flex-shrink:0;border-top:1px solid rgb(var(--border));padding:16px;display:flex;flex-direction:column;gap:10px}
+.dr-note{margin:0;font-size:12px;line-height:1.5;color:rgb(var(--text-2))}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:rgb(var(--text));color:rgb(var(--bg));padding:6px 12px;border-radius:6px;font-size:13px;font-weight:600;display:none}
+
+.foot{max-width:1140px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:rgb(var(--text-2));display:flex;flex-wrap:wrap;gap:4px 16px}
+.foot a{color:rgb(var(--text-2))}
+
+@media (max-width:767px){
+  .nav-links{display:none}
+  .window{margin:8px 0 24px;border-left:0;border-right:0;border-radius:0;padding:24px 16px 16px}
+  .hero{padding:0 4px 20px}
+  h1{font-size:24px;line-height:32px}
+  .drawer{top:8px;right:8px;bottom:8px;width:calc(100vw - 16px)}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="https://utopiamodels.ai"><img src="assets/eagle-eye.svg" alt="">Utopia Models</a>
+  <div class="nav-links">
+    <a href="https://eagleeye.sh">Eagle Eye</a>
+    <a href="https://github.com/utopia-models/vizier">Vizier</a>
+    <a href="https://eagleeye.sh/docs">Docs</a>
+    <a href="https://github.com/{{REPO}}">GitHub</a>
+  </div>
+  <div class="nav-right">
+    <a class="btn-3d" href="https://eagleeye.sh"><span>Install Eagle Eye</span></a>
+  </div>
+</nav>
+
+<main class="window">
+  <div class="hero">
+    <h1>Roadmap</h1>
+    <p class="lede">Here's what we're building for developers who run AI coding agents. Shipped tools are open source and ready to install today, and anything coming soon has a GitHub issue. Give it a 👍 and subscribe, and you'll hear the moment it ships.</p>
+    <p class="lede">Every feature moves through stages: <span class="hl c-purple">under consideration</span> is an idea we're weighing, <span class="hl c-blue">in progress</span> is being built now, and <span class="hl c-green">shipped</span> is ready to install.</p>
+  </div>
+
+  <div class="toolbar">
+    <input class="search" id="q" type="search" placeholder="Search features or products…" aria-label="Search the roadmap" autocomplete="off">
+    <div class="sel-wrap"><select class="sel" id="product" aria-label="Filter roadmap by product"><option value="">All products</option>{{OPTIONS}}</select>{{CHEVRON}}</div>
+    <div class="total"><span id="shown">{{TOTAL}}</span> of {{TOTAL}} features</div>
+  </div>
+
+  <div class="board"><div class="cols">{{COLUMNS}}</div></div>
+</main>
+
+<footer class="foot">
+  <span>Made by <a href="https://utopiamodels.ai">Utopia Models</a></span>
+  <a href="https://github.com/{{REPO}}">Source on GitHub</a>
+  <a href="https://utopiamodels.ai/call">Book a call</a>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-label="Feature details" tabindex="-1">
+  <button type="button" class="dr-close" id="dr-close" aria-label="Close panel">{{CLOSE}}</button>
+  <div id="dr-content" style="display:flex;flex-direction:column;min-height:0;flex:1"></div>
+</aside>
+<div class="toast" id="toast">Link copied</div>
+{{DRAWERS}}
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const drawer = $('#drawer'), scrim = $('#scrim'), content = $('#dr-content');
+  let current = null;
+
+  function open(id, push) {
+    const t = document.getElementById('t-' + id);
+    if (!t) return;
+    content.replaceChildren(t.content.cloneNode(true));
+    $$('.card[aria-expanded="true"]').forEach(c => c.setAttribute('aria-expanded', 'false'));
+    const card = $(`.card[data-item="${id}"]`);
+    if (card) card.setAttribute('aria-expanded', 'true');
+    drawer.classList.add('open'); scrim.classList.add('open');
+    current = id;
+    if (push) history.replaceState(null, '', '#' + id);
+    drawer.focus({ preventScroll: true });
+  }
+  function close() {
+    drawer.classList.remove('open'); scrim.classList.remove('open');
+    const card = current && $(`.card[data-item="${current}"]`);
+    if (card) { card.setAttribute('aria-expanded', 'false'); card.focus({ preventScroll: true }); }
+    current = null;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  $$('.card[data-item]').forEach(c => c.addEventListener('click', () => open(c.dataset.item, true)));
+  $('#dr-close').addEventListener('click', close);
+  scrim.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && current) close(); });
+  content.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    const url = location.origin + location.pathname + '#' + b.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).catch(() => {}).finally(() => {
+      const t = $('#toast'); t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 1400);
+    });
+  });
+  if (location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1)), false);
+
+  // search + product filter
+  const q = $('#q'), sel = $('#product');
+  function filter() {
+    const term = q.value.trim().toLowerCase(), p = sel.value;
+    let shown = 0;
+    $$('.col').forEach(col => {
+      let n = 0;
+      $$('.card[data-item]', col).forEach(c => {
+        const ok = (!p || c.dataset.product === p) && (!term || c.dataset.search.includes(term));
+        c.parentElement.style.display = ok ? '' : 'none';
+        if (ok) n++;
+      });
+      $('[data-count]', col).textContent = n;
+      shown += n;
+    });
+    $('#shown').textContent = shown;
+  }
+  q.addEventListener('input', filter); sel.addEventListener('change', filter);
+
+  // live 👍 counts: one unauthenticated read; the baked counts stay if it fails
+  fetch('https://api.github.com/repos/{{REPO}}/issues?state=all&per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(rows => {
+      const v = {}; rows.forEach(r => v[r.number] = (r.reactions || {})['+1'] || 0);
+      $$('[data-votes]').forEach(el => { const n = v[el.dataset.votes]; if (n == null) return; el.querySelector('b').textContent = n; el.hidden = !n; });
+      $$('template').forEach(t => $$('[data-votes-n]', t.content).forEach(el => { const n = v[el.dataset.votesN]; if (n != null) el.textContent = n; }));
+      $$('[data-votes-n]', content).forEach(el => { const n = v[el.dataset.votesN]; if (n != null) el.textContent = n; });
+    }).catch(() => {});
+})();
+</script>
+</body>
+</html>

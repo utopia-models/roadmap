@@ -1,0 +1,255 @@
+{
+  "copied_from": "PostHog https://posthog.com/roadmap",
+  "repo": "utopia-models/roadmap",
+  "stages": [
+    {
+      "id": "consideration",
+      "name": "Under consideration",
+      "color": "purple",
+      "icon": "bulb",
+      "blurb": "Ideas we're weighing. Your votes decide what moves next."
+    },
+    {
+      "id": "progress",
+      "name": "In progress",
+      "color": "blue",
+      "icon": "flask",
+      "blurb": "Being built right now."
+    },
+    {
+      "id": "shipped",
+      "name": "Shipped",
+      "color": "green",
+      "icon": "rocket",
+      "blurb": "Ready to install and try today."
+    }
+  ],
+  "products": {
+    "Eagle Eye": {
+      "icon": "assets/eagle-eye.svg",
+      "url": "https://eagleeye.sh"
+    },
+    "Vizier": {
+      "icon": "assets/vizier.png",
+      "url": "https://github.com/utopia-models/vizier"
+    },
+    "ALL HOURS": {
+      "icon": "glyph:live",
+      "url": null
+    },
+    "Hardware": {
+      "icon": "glyph:chip",
+      "url": null
+    },
+    "Open source": {
+      "icon": "glyph:code",
+      "url": "https://github.com/utopia-models"
+    }
+  },
+  "items": [
+    {
+      "id": "eagle-eye-install",
+      "stage": "shipped",
+      "product": "Eagle Eye",
+      "tags": [
+        "New"
+      ],
+      "title": "Eagle Eye: self-host in one line",
+      "about": "An open-source screen for your Claude Code agents. Each agent gets a lane: what it sent out sits on the outer ring (applications, proposals, cold email, posts) and what came back sits on the inner ring (replies, clients, your network). It reads one JSON feed and redraws every 5 seconds, on a phone, a laptop or a wall.\n\ncurl -fsSL eagleeye.sh/install | sh downloads it and serves the demo on localhost:8000. No build, no dependencies, no account.",
+      "link": {
+        "label": "Read the documentation",
+        "url": "https://eagleeye.sh/docs"
+      },
+      "shipped": "MIT licensed",
+      "issue": 1
+    },
+    {
+      "id": "eagle-eye-site",
+      "stage": "shipped",
+      "product": "Eagle Eye",
+      "tags": [
+        "New"
+      ],
+      "title": "eagleeye.sh: live demo and docs",
+      "about": "The install line sits in the hero, the live demo runs right under it on made-up sample data, and the docs are at eagleeye.sh/docs. See the whole thing before you install anything.",
+      "link": {
+        "label": "Open the live demo",
+        "url": "https://eagleeye.sh/demo/"
+      },
+      "shipped": "Nov 21, 2026",
+      "issue": 2
+    },
+    {
+      "id": "eagle-eye-csv-adapter",
+      "stage": "shipped",
+      "product": "Eagle Eye",
+      "tags": [],
+      "title": "CSV ledger adapter",
+      "about": "Have each agent append one row per action (applied, replied, interview) to a CSV ledger. adapters/csv_feed.py turns it into the feed, and the page picks up changes within 5 seconds with no reload. Any adapter that writes the same JSON works: a CRM export, an ATS API, an inbox count.",
+      "link": {
+        "label": "Read the feed format",
+        "url": "https://github.com/utopia-models/eagle-eye/blob/main/docs/FEED.md"
+      },
+      "issue": 3
+    },
+    {
+      "id": "eagle-eye-campaigns",
+      "stage": "shipped",
+      "product": "Eagle Eye",
+      "tags": [],
+      "title": "Campaign pages",
+      "about": "Every campaign, person and step gets its own page at /campaigns.html, fed by one JSON file. Drill from the eye into exactly who was contacted and what happened next.",
+      "link": {
+        "label": "View on GitHub",
+        "url": "https://github.com/utopia-models/eagle-eye"
+      },
+      "issue": 4
+    },
+    {
+      "id": "vizier-v0-2-0",
+      "stage": "shipped",
+      "product": "Vizier",
+      "tags": [],
+      "title": "Vizier v0.2.0, open source",
+      "about": "A display-only teleprompter and call screen any agent can drive over HTTP. One always-on-top window, hidden from screen capture. During a call it shows the live transcript, your side and theirs, with two or three short bullets you can say next. Between calls it's a teleprompter: a script that scrolls under a reading line, with presenter-clicker keys.\n\nVizier does no listening and no model work. Your agent, a LiveKit room, a script or curl posts lines, bullets and scripts, so you pick your own speech-to-text and model.",
+      "link": {
+        "label": "Read the release",
+        "url": "https://github.com/utopia-models/vizier/releases/tag/v0.2.0"
+      },
+      "shipped": "Nov 13, 2026",
+      "issue": 5
+    },
+    {
+      "id": "vizier-mcp",
+      "stage": "shipped",
+      "product": "Vizier",
+      "tags": [],
+      "title": "Vizier MCP server for Claude Code",
+      "about": "A standard-library-only MCP server, so Claude Code or any MCP client drives the overlay with tools: post_line, post_bullets, read_transcript, set_script, start_call. One command adds it: claude mcp add vizier. With VIZIER_MCP_PUSH=1 each new transcript line arrives in your Claude Code session as it happens, with no polling.",
+      "link": {
+        "label": "Read the documentation",
+        "url": "https://github.com/utopia-models/vizier/tree/main/connectors/mcp"
+      },
+      "issue": 6
+    },
+    {
+      "id": "vizier-livekit",
+      "stage": "shipped",
+      "product": "Vizier",
+      "tags": [],
+      "title": "LiveKit transcription connector",
+      "about": "Run any transcriber that publishes LiveKit's standard transcription (a LiveKit Agents worker, a Pipecat bot, or your own). A publish page sends your mic as one track and the call's audio as the other, and the connector joins listen-only and posts every final line to Vizier on the right side.",
+      "link": {
+        "label": "Read the documentation",
+        "url": "https://github.com/utopia-models/vizier/tree/main/connectors/livekit"
+      },
+      "issue": 7
+    },
+    {
+      "id": "getvizier-sh",
+      "stage": "progress",
+      "product": "Vizier",
+      "tags": [],
+      "title": "getvizier.sh",
+      "about": "Vizier gets its own site, laid out like eagleeye.sh: the install line, a demo and real docs on one page, plus a README and release polish so you can go from the page to a running window in a minute.",
+      "link": {
+        "label": "View on GitHub",
+        "url": "https://github.com/utopia-models/vizier"
+      },
+      "issue": 8
+    },
+    {
+      "id": "all-hours-stream",
+      "stage": "progress",
+      "product": "ALL HOURS",
+      "tags": [],
+      "title": "ALL HOURS: a 24/7 live stream of AI coding agents at work",
+      "about": "An always-on YouTube live stream of real agent work. The work fills most of the frame, with a dashboard, the reasoning behind each step, and a plain-English log of what the AI is doing. Drop in and it replays the last task. Chat can !ask questions and !vote. Client work and logins switch to a holding scene automatically, so they never reach the stream.",
+      "link": null,
+      "issue": 9
+    },
+    {
+      "id": "eagle-eye-launch",
+      "stage": "progress",
+      "product": "Eagle Eye",
+      "tags": [],
+      "title": "Eagle Eye launch: demo video and launch post",
+      "about": "A 60 to 90 second demo video, the launch post and walkthrough videos on YouTube, so you can watch Eagle Eye go from install to a full eye of agent lanes before you try it yourself.",
+      "link": {
+        "label": "Read the documentation",
+        "url": "https://eagleeye.sh/docs"
+      },
+      "issue": 10
+    },
+    {
+      "id": "browser-desks",
+      "stage": "consideration",
+      "product": "Open source",
+      "tags": [],
+      "title": "Human-like browser desks for agents",
+      "about": "Real Google Chrome, headed, with a persistent profile and cache, that your agents attach to over CDP instead of launching a headless browser with a throwaway profile. Human input timing, logins typed from your vault. Headless Chromium hit bot checks, HTTP/2 errors and 403s on store sites; the real-Chrome desk loads them normally.",
+      "link": null,
+      "issue": 11
+    },
+    {
+      "id": "eagle-eye-console",
+      "stage": "consideration",
+      "product": "Open source",
+      "tags": [],
+      "title": "Open-source the Eagle Eye console",
+      "about": "Next in our open-source order after Vizier: the console that sits behind Eagle Eye. Vote if you want it sooner.",
+      "link": null,
+      "issue": 12
+    },
+    {
+      "id": "open-source-agents",
+      "stage": "consideration",
+      "product": "Open source",
+      "tags": [],
+      "title": "Open-source the agents",
+      "about": "After the console: the Claude Code agents themselves, released as open source. Vote and tell us in the issue which agent you'd run first.",
+      "link": null,
+      "issue": 13
+    },
+    {
+      "id": "hardware-agent-server",
+      "stage": "consideration",
+      "product": "Hardware",
+      "tags": [],
+      "title": "A 64 GB server for coding agents",
+      "about": "Memory, not CPU, is what runs out first on a box that runs many coding-agent sessions and CI: we measured about 50 GiB of peak demand on a 31 GiB machine. A 64 GB build for agents and CI. Vote if you want the parts list and setup guide.",
+      "link": null,
+      "issue": 14
+    },
+    {
+      "id": "hardware-studio",
+      "stage": "consideration",
+      "product": "Hardware",
+      "tags": [],
+      "title": "STUDIO: a GPU box for streaming, clipping and local voice",
+      "about": "An i5-10400F with an RTX 3060 12 GB, 32 GB of RAM and a 1 TB NVMe. It runs OBS for the 24/7 stream, Whisper large-v3 for the clipper, renders and local voice, and holds no logins. Vote if you want the parts list and setup guide.",
+      "link": null,
+      "issue": 15
+    },
+    {
+      "id": "hardware-browser-box",
+      "stage": "consideration",
+      "product": "Hardware",
+      "tags": [],
+      "title": "BROWSER: a mini PC for real-Chrome profiles",
+      "about": "A refurbished EliteDesk mini with 32 GB of RAM that holds every logged-in, real-Chrome profile, so browser agents run headed with a real cache on a residential connection.",
+      "link": null,
+      "issue": 16
+    },
+    {
+      "id": "hardware-edge-relay",
+      "stage": "consideration",
+      "product": "Hardware",
+      "tags": [],
+      "title": "Edge relay with stream failover",
+      "about": "A small cloud box that relays the camera over SRT and switches to a slate if the home line drops, so a 24/7 stream stays up through an outage.",
+      "link": null,
+      "issue": 17
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: See the roadmap
+    url: https://roadmap.utopiamodels.ai
+    about: Vote on what's planned with a 👍 on its issue.
