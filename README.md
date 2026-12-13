@@ -1,7 +1,7 @@
 # Roadmap
 
 What we're building for developers who run AI coding agents: [Eagle Eye](https://eagleeye.sh),
-[Vizier](https://github.com/utopia-models/vizier), the ALL HOURS stream and the hardware track.
+[Eagle Live](https://github.com/utopia-models/eagle-live), the ALL HOURS stream and the hardware track.
 
 **Live:** https://roadmap.utopiamodels.ai
 

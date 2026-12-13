@@ -29,9 +29,9 @@
       "icon": "assets/eagle-eye.svg",
       "url": "https://eagleeye.sh"
     },
-    "Vizier": {
-      "icon": "assets/vizier.png",
-      "url": "https://github.com/utopia-models/vizier"
+    "Eagle Live": {
+      "icon": "assets/eagle-live.png",
+      "url": "https://github.com/utopia-models/eagle-live"
     },
     "ALL HOURS": {
       "icon": "glyph:live",
@@ -106,55 +106,55 @@
       "issue": 4
     },
     {
-      "id": "vizier-v0-2-0",
+      "id": "eagle-live-v0-2-0",
       "stage": "shipped",
-      "product": "Vizier",
+      "product": "Eagle Live",
       "tags": [],
-      "title": "Vizier v0.2.0, open source",
-      "about": "A display-only teleprompter and call screen any agent can drive over HTTP. One always-on-top window, hidden from screen capture. During a call it shows the live transcript, your side and theirs, with two or three short bullets you can say next. Between calls it's a teleprompter: a script that scrolls under a reading line, with presenter-clicker keys.\n\nVizier does no listening and no model work. Your agent, a LiveKit room, a script or curl posts lines, bullets and scripts, so you pick your own speech-to-text and model.",
+      "title": "Eagle Live v0.2.0, open source",
+      "about": "A display-only teleprompter and call screen any agent can drive over HTTP. One always-on-top window, hidden from screen capture. During a call it shows the live transcript, your side and theirs, with two or three short bullets you can say next. Between calls it's a teleprompter: a script that scrolls under a reading line, with presenter-clicker keys.\n\nEagleLive does no listening and no model work. Your agent, a LiveKit room, a script or curl posts lines, bullets and scripts, so you pick your own speech-to-text and model.",
       "link": {
         "label": "Read the release",
-        "url": "https://github.com/utopia-models/vizier/releases/tag/v0.2.0"
+        "url": "https://github.com/utopia-models/eagle-live/releases/tag/v0.2.0"
       },
       "shipped": "Nov 13, 2026",
       "issue": 5
     },
     {
-      "id": "vizier-mcp",
+      "id": "eagle-live-mcp",
       "stage": "shipped",
-      "product": "Vizier",
+      "product": "Eagle Live",
       "tags": [],
-      "title": "Vizier MCP server for Claude Code",
-      "about": "A standard-library-only MCP server, so Claude Code or any MCP client drives the overlay with tools: post_line, post_bullets, read_transcript, set_script, start_call. One command adds it: claude mcp add vizier. With VIZIER_MCP_PUSH=1 each new transcript line arrives in your Claude Code session as it happens, with no polling.",
+      "title": "Eagle Live MCP server for Claude Code",
+      "about": "A standard-library-only MCP server, so Claude Code or any MCP client drives the overlay with tools: post_line, post_bullets, read_transcript, set_script, start_call. One command adds it: claude mcp add eagle-live. With EAGLE_LIVE_MCP_PUSH=1 each new transcript line arrives in your Claude Code session as it happens, with no polling.",
       "link": {
         "label": "Read the documentation",
-        "url": "https://github.com/utopia-models/vizier/tree/main/connectors/mcp"
+        "url": "https://github.com/utopia-models/eagle-live/tree/main/connectors/mcp"
       },
       "issue": 6
     },
     {
-      "id": "vizier-livekit",
+      "id": "eagle-live-livekit",
       "stage": "shipped",
-      "product": "Vizier",
+      "product": "Eagle Live",
       "tags": [],
       "title": "LiveKit transcription connector",
-      "about": "Run any transcriber that publishes LiveKit's standard transcription (a LiveKit Agents worker, a Pipecat bot, or your own). A publish page sends your mic as one track and the call's audio as the other, and the connector joins listen-only and posts every final line to Vizier on the right side.",
+      "about": "Run any transcriber that publishes LiveKit's standard transcription (a LiveKit Agents worker, a Pipecat bot, or your own). A publish page sends your mic as one track and the call's audio as the other, and the connector joins listen-only and posts every final line to Eagle Live on the right side.",
       "link": {
         "label": "Read the documentation",
-        "url": "https://github.com/utopia-models/vizier/tree/main/connectors/livekit"
+        "url": "https://github.com/utopia-models/eagle-live/tree/main/connectors/livekit"
       },
       "issue": 7
     },
     {
-      "id": "getvizier-sh",
+      "id": "geteagle-live-sh",
       "stage": "progress",
-      "product": "Vizier",
+      "product": "Eagle Live",
       "tags": [],
-      "title": "getvizier.sh",
-      "about": "Vizier gets its own site, laid out like eagleeye.sh: the install line, a demo and real docs on one page, plus a README and release polish so you can go from the page to a running window in a minute.",
+      "title": "geteagle-live.sh",
+      "about": "Eagle Live gets its own site, laid out like eagleeye.sh: the install line, a demo and real docs on one page, plus a README and release polish so you can go from the page to a running window in a minute.",
       "link": {
         "label": "View on GitHub",
-        "url": "https://github.com/utopia-models/vizier"
+        "url": "https://github.com/utopia-models/eagle-live"
       },
       "issue": 8
     },
@@ -197,7 +197,7 @@
       "product": "Open source",
       "tags": [],
       "title": "Open-source the Eagle Eye console",
-      "about": "Next in our open-source order after Vizier: the console that sits behind Eagle Eye. Vote if you want it sooner.",
+      "about": "Next in our open-source order after Eagle Live: the console that sits behind Eagle Eye. Vote if you want it sooner.",
       "link": null,
       "issue": 12
     },
