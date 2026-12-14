@@ -16,7 +16,7 @@
 :root{
   --body:238 239 233; --bg:253 253 248; --accent:229 231 224; --border:191 193 183; --input-border:210 211 204;
   --text:17 17 17; --text-2:101 103 94; --text-3:158 160 150; --heading:17 24 39;
-  --purple:182 42 217; --blue:47 128 250; --green:106 168 79; --red:245 78 0; --orange:235 157 42; --button:177 120 22;
+  --purple:182 42 217; --blue:47 128 250; --green:106 168 79; --red:245 78 0; --orange:237 237 237; --button:161 161 161;
   --window:229 231 224;
 }
 @media (prefers-color-scheme: dark){
@@ -45,7 +45,7 @@ a{color:inherit}
 .nav-links a:hover{text-decoration:underline}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
 
-/* PostHog's 3D button: orange shell, inner face lifted 2px */
+/* PostHog's 3D button shape, Geist gray-1000 face (no amber, fleet-zzuz9), inner face lifted 2px */
 .btn-3d{display:inline-flex;border:1.5px solid rgb(var(--button));border-radius:6px;background:rgb(var(--orange));text-decoration:none;color:#111;position:relative}
 .btn-3d>span{display:flex;align-items:center;justify-content:center;gap:4px;background:rgb(var(--orange));border:1.5px solid rgb(var(--button));border-radius:6px;margin:0 -1.5px;padding:5px 12px;font-weight:700;font-size:14px;line-height:20px;transform:translateY(-2px);transition:transform .1s;white-space:nowrap}
 .btn-3d:hover>span{transform:translateY(-3px)}
